@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Générateur de liens protégés</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f0f4f8;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+
+.box {
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 0 15px rgba(0,0,0,0.1);
+text-align: center;
+}
+
+input {
+width: 300px;
+padding: 10px;
+margin: 10px 0;
+border: 1px solid #ccc;
+border-radius: 5px;
+}
+
+button {
+background: #66b3ff;
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+}
+
+button:hover {
+background: #3399ff;
+}
+
+#newLink {
+margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Créer un lien protégé</h2>
+<input type="text" id="originalUrl" placeholder="Collez ici le lien original">
+<br>
+<button onclick="generateLink()">Générer</button>
+<p id="newLink"></p>
+</div>
+
+<script>
+function generateLink() {
+const url = document.getElementById("originalUrl").value;
+if(!url) {
+alert("Veuillez entrer un lien !");
+return;
+}
+// نولّد الرابط الجديد ونمرر الأصلي كـ query
+const newUrl = "login.html?url=" + encodeURIComponent(url);
+document.getElementById("newLink").innerHTML =
+`Voici le lien généré : <a href="${newUrl}" target="_blank">${newUrl}</a>`;
+}
+</script>
+</body>
+</html>
